@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -31,39 +31,36 @@
 
 #include <stdio.h>
 
-int func1(void)
-{
+int func1(void) {
     return 1;
 }
 
-int func2(void)
-{
+int func2(void) {
     return 1;
 }
 
-int func3(void)
-{
+int func3(void) {
     return 1;
 }
 
-void cleanupFunc1(void)
-{
+void cleanupFunc1(void) {
     printf("Cleanup Func1\n");
 }
 
-void cleanupFunc2(void)
-{
+void cleanupFunc2(void) {
     printf("Cleanup Func2\n");
 }
 
-int main(void)
-{
-    if (!func1())
+int main(void) {
+    if (!func1()) {
         goto EXIT;
-    if (!func2())
+    }
+    if (!func2()) {
         goto CLEANUP_FUNC_1;
-    if (!func3())
+    }
+    if (!func3()) {
         goto CLEANUP_FUNC_2_AND_1;
+    }
 
     printf("OK\n");
     return 0; /* everything is OK */
@@ -76,4 +73,3 @@ EXIT:
     printf("Error\n");
     return 1;
 }
-
