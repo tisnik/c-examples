@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -37,35 +37,32 @@ typedef struct {
     char data[SIZE];
 } t_buffer;
 
-int checksum1(char buffer[])
-{
+int checksum1(char buffer[]) {
     int x = 0;
     int i;
-    for (i=0; i<SIZE; i++) {
+    for (i = 0; i < SIZE; i++) {
         x += buffer[i];
         buffer[i] = 0; /* clear item - but is it visible OUTSIDE this function? */
     }
     return x;
 }
 
-int checksum2(t_buffer buffer)
-{
+int checksum2(t_buffer buffer) {
     int x = 0;
     int i;
-    for (i=0; i<SIZE; i++) {
+    for (i = 0; i < SIZE; i++) {
         x += buffer.data[i];
         buffer.data[i] = 0; /* clear item - but is it visible OUTSIDE this function? */
     }
     return x;
 }
 
-int main(int argc, char**argv)
-{
-    char direct_buffer[SIZE];
+int main(int argc, char **argv) {
+    char     direct_buffer[SIZE];
     t_buffer buffer_in_struct;
-    int i;
+    int      i;
 
-    for (i=0; i<SIZE; i++) {
+    for (i = 0; i < SIZE; i++) {
         direct_buffer[i] = i;
         buffer_in_struct.data[i] = i;
     }
