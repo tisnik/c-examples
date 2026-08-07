@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -32,9 +32,9 @@
 #include <stdio.h>
 
 struct my_struct {
-    int x;
-    int y;
-    char c;
+    int   x;
+    int   y;
+    char  c;
     float f;
 };
 
@@ -46,15 +46,15 @@ void print_t_s(struct my_struct structure) {
 }
 
 int main(int argc, char **argv) {
-    struct my_struct var1 = {1, 2,'a', 3.14};
+    struct my_struct var1 = {1, 2, 'a', 3.14};
     struct my_struct var2;
 
     var2.x = 10;
     var2.y = 20;
     var2.c = 'x';
-    var2.f = 1/100.0;
+    var2.f = 1 / 100.0;
 
-    print_t_s(var1); print_t_s(var2);
+    print_t_s(var1);
+    print_t_s(var2);
     return 0;
 }
-
