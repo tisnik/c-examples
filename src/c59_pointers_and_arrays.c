@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -14,7 +14,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -35,19 +35,18 @@
 #define ARRAY_SIZE 10
 
 int main(void) {
-    int *array = (int *)malloc(ARRAY_SIZE*sizeof(int));
+    int *array = (int *)malloc(ARRAY_SIZE * sizeof(int));
 
     int i;
 
-    for (i=0; i<ARRAY_SIZE; i++) {
-        array[i] = i*2;          /* yes, it's _almost_ the same as static array */
+    for (i = 0; i < ARRAY_SIZE; i++) {
+        array[i] = i * 2; /* yes, it's _almost_ the same as static array */
     }
 
-    for (i=0; i<ARRAY_SIZE; i++) {
+    for (i = 0; i < ARRAY_SIZE; i++) {
         printf("%d ", array[i]);
     }
 
-    free(array);   /* deallocation */
+    free(array); /* deallocation */
     return 0;
 }
-
