@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -32,34 +32,33 @@
 #include <stdio.h>
 
 struct {
-    unsigned int firstItem  : 1;
+    unsigned int firstItem : 1;
     unsigned int secondItem : 2;
-    unsigned int thirdItem  : 3;
+    unsigned int thirdItem : 3;
     signed int   fourthItem : 1;
-    signed int   fifthItem  : 2;
-    signed int   sixthItem  : 3;
+    signed int   fifthItem : 2;
+    signed int   sixthItem : 3;
 } bitfields;
- 
+
 int main(void) {
     int i;
 
-    for (i=0; i<8; i++) {
-        bitfields.firstItem  = i;
+    for (i = 0; i < 8; i++) {
+        bitfields.firstItem = i;
         bitfields.secondItem = i;
-        bitfields.thirdItem  = i;
+        bitfields.thirdItem = i;
         bitfields.fourthItem = i;
-        bitfields.fifthItem  = i;
-        bitfields.sixthItem  = i;
+        bitfields.fifthItem = i;
+        bitfields.sixthItem = i;
 
         printf("%d unsigned: %2d %2d %2d    signed: %2d %2d %2d\n", i,
-            bitfields.firstItem,
-            bitfields.secondItem,
-            bitfields.thirdItem,
-            bitfields.fourthItem,
-            bitfields.fifthItem,
-            bitfields.sixthItem);
+               bitfields.firstItem,
+               bitfields.secondItem,
+               bitfields.thirdItem,
+               bitfields.fourthItem,
+               bitfields.fifthItem,
+               bitfields.sixthItem);
     }
 
     return 0;
 }
-
