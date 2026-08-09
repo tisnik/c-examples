@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -35,14 +35,14 @@
 /* User defined data type - structure */
 typedef struct Node {
     int          value;
-    struct Node *next;  /* pointer to the next node in a list */
+    struct Node *next; /* pointer to the next node in a list */
 } Node;
 
 Node *list = NULL;
 
 /* append node at the end of list! */
 void appendNode(int value) {
-    Node *newNode = (Node*)malloc(sizeof(Node));
+    Node *newNode = (Node *)malloc(sizeof(Node));
     newNode->next = NULL;
     newNode->value = value;
 
@@ -64,7 +64,7 @@ void appendNode(int value) {
 
 void printList(Node *list) {
     Node *node = list;
-    while (node!=NULL) {
+    while (node != NULL) {
         printf("%d %p\n", node->value, node->next);
         node = node->next;
     }
@@ -79,4 +79,3 @@ int main(void) {
     printList(list);
     return 0;
 }
-
