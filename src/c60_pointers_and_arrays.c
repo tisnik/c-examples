@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -14,7 +14,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -35,13 +35,12 @@
 #define ARRAY_SIZE 100
 
 int main(void) {
-    int array1[ARRAY_SIZE];
-    int *array2 = (int *)malloc(ARRAY_SIZE*sizeof(int));
+    int  array1[ARRAY_SIZE];
+    int *array2 = (int *)malloc(ARRAY_SIZE * sizeof(int));
 
-    printf("%d\n", sizeof(array1));  /* returns size of the memory area allocated for an array */
-    printf("%d\n", sizeof(array2));  /* returns just a size of pointer, ie. how wide is address on given architecture */
+    printf("%d\n", sizeof(array1)); /* returns size of the memory area allocated for an array */
+    printf("%d\n", sizeof(array2)); /* returns just a size of pointer, ie. how wide is address on given architecture */
 
-    free(array2);                    /* deallocation */
+    free(array2); /* deallocation */
     return 0;
 }
-
