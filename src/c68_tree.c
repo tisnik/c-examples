@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -45,8 +45,7 @@ Node *tree = NULL;
 /* Insert new value into a tree or into a subtree */
 void insert(Node **root, int value) {
     /* does root node exist? */
-    if (*root == NULL)
-    {
+    if (*root == NULL) {
         *root = (Node *)malloc(sizeof(Node));
         (*root)->value = value;
         (*root)->left = NULL;
@@ -54,20 +53,20 @@ void insert(Node **root, int value) {
     }
     int cmp = value - (*root)->value;
     /* insert node *somewhere* into the left subtree */
-    if (cmp < 0)
-    {
+    if (cmp < 0) {
         insert(&(*root)->left, value);
     }
     /* insert new node *somewhere* into the right subtree */
-    else if (cmp > 0)
-    {
+    else if (cmp > 0) {
         insert(&(*root)->right, value);
     }
 }
 
 /* Traverse tree using inorder algorithm and prints item values into given file */
 void traverseTree(Node *root) {
-    if (root == NULL) return;
+    if (root == NULL) {
+        return;
+    }
     traverseTree(root->left);
     printf("%d\n", root->value);
     traverseTree(root->right);
@@ -78,7 +77,7 @@ int main(void) {
     insert(&tree, 20);
     insert(&tree, 30);
     insert(&tree, 99);
-    insert(&tree,  0);
+    insert(&tree, 0);
     insert(&tree, 25);
     insert(&tree, 35);
     insert(&tree, 45);
@@ -87,4 +86,3 @@ int main(void) {
 
     return 0;
 }
-
