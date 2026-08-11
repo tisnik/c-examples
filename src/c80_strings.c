@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -35,20 +35,16 @@
 
 char **str_array;
 
-void print_str_array(char **array)
-{
+void print_str_array(char **array) {
     char **item = array;
-    while (*item)
-    {
+    while (*item) {
         printf("%s ", (*item++));
     }
 }
 
-void free_array_items(char **array)
-{
+void free_array_items(char **array) {
     char **item = array;
-    while (*item)
-    {
+    while (*item) {
         printf("freeing memory block at address %p\n", *item);
         free(*item);
         item++;
@@ -56,15 +52,15 @@ void free_array_items(char **array)
 }
 
 int main(void) {
-    str_array = (char **)malloc(10*sizeof(char*));
+    str_array = (char **)malloc(10 * sizeof(char *));
 
-    str_array[0] = (char *)malloc(strlen("Hello")*sizeof(char*));
+    str_array[0] = (char *)malloc(strlen("Hello") * sizeof(char *));
     strcpy(str_array[0], "Hello");
 
-    str_array[1] = (char *)malloc(strlen("world")*sizeof(char*));
+    str_array[1] = (char *)malloc(strlen("world") * sizeof(char *));
     strcpy(str_array[1], "world");
 
-    str_array[2] = (char *)malloc(strlen("!")*sizeof(char*));
+    str_array[2] = (char *)malloc(strlen("!") * sizeof(char *));
     strcpy(str_array[2], "!");
 
     str_array[3] = NULL;
@@ -77,4 +73,3 @@ int main(void) {
     free(str_array);
     return 0;
 }
-
