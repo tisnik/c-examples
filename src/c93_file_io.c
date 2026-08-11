@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -30,16 +30,14 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
- 
-int main(int argc, char **argv)
-{
-    char ch;
+
+int main(int argc, char **argv) {
+    char  ch;
     char *file_name;
     FILE *fp;
-    int i;
+    int   i;
 
-    if (argc != 2)
-    {
+    if (argc != 2) {
         puts("Usage: a.out file_name");
         exit(EXIT_FAILURE);
     }
@@ -47,19 +45,16 @@ int main(int argc, char **argv)
     file_name = argv[1];
     fp = fopen(file_name, "w");
 
-    if( fp == NULL )
-    {
+    if (fp == NULL) {
         perror("Error while opening the file.\n");
         exit(EXIT_FAILURE);
     }
 
-    for (i = 1; i < 10000; i++)
-    {
-        fprintf(fp, "%d\t%10.6f\n", i, 1.0f/i);
+    for (i = 1; i < 10000; i++) {
+        fprintf(fp, "%d\t%10.6f\n", i, 1.0f / i);
     }
 
     fclose(fp);
 
     return 0;
 }
-
