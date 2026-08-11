@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -35,8 +35,7 @@
 #include <sys/syscall.h>
 #include <sys/types.h>
 
-void *thread_implementation(void *garbage)
-{
+void *thread_implementation(void *garbage) {
     long thread_id = syscall(SYS_gettid);
     printf("thread id = %ld is going to sleep\n", thread_id);
     sleep(5);
@@ -44,22 +43,19 @@ void *thread_implementation(void *garbage)
     return;
 }
 
-int main (int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     pthread_t thread;
-    int rc;
+    int       rc;
 
     printf("main(): creating new thread\n");
     rc = pthread_create(&thread, NULL, thread_implementation, NULL);
     if (rc) {
         printf("ERROR; return code from pthread_create() is %d\n", rc);
         exit(-1);
-    }
-    else {
+    } else {
         thread_implementation(NULL);
     }
     printf("Joinining both threads...\n");
     pthread_join(thread, NULL);
     return 0;
 }
-
