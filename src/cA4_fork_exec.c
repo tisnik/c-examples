@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -29,40 +29,37 @@
  *
  */
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <stdio.h>
 
-void child_process_func(void)
-{
+void child_process_func(void) {
     printf("Child is going to run ls\n");
-    execlp("ls", "ls", "-aF", "/", (char*)0);
+    execlp("ls", "ls", "-aF", "/", (char *)0);
     perror("execlp");
     exit(1);
 }
 
-int main(int argc, char **argv)
-{
+int main(int argc, char **argv) {
     int pid = fork();
 
     switch (pid) {
-        case 0:
-            /* child process */
-            child_process_func();
-            break;
-        case -1:
-            /* error during fork() */
-            perror("fork");
-            exit(1);
-            break;
-        default:
-            printf("Parent created child process with PID %d\n", pid);
-            printf("(parent is going to sleep for 10 seconds, in the meantime try to run 'ps')\n");
-            sleep(10);
-            printf("Exiting!\n");
-            exit(0);
-            break;
+    case 0:
+        /* child process */
+        child_process_func();
+        break;
+    case -1:
+        /* error during fork() */
+        perror("fork");
+        exit(1);
+        break;
+    default:
+        printf("Parent created child process with PID %d\n", pid);
+        printf("(parent is going to sleep for 10 seconds, in the meantime try to run 'ps')\n");
+        sleep(10);
+        printf("Exiting!\n");
+        exit(0);
+        break;
     }
-        return 0;
+    return 0;
 }
-
