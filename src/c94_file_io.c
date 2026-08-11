@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2014  Pavel Tisnovsky, Red Hat
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
  *     * Redistributions of source code must retain the above copyright
@@ -15,7 +15,7 @@
  *     * Neither the name of the Red Hat nor the
  *       names of its contributors may be used to endorse or promote products
  *       derived from this software without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -30,25 +30,22 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
- 
-int main(int argc, char **argv)
-{
-    int i, j, k;
+
+int main(int argc, char **argv) {
+    int   i, j, k;
     FILE *fout = fopen("output.pgm", "wb");
 
     if (!fout) {
         perror("Cannot open output file");
     }
 
-    fputs("P2\n",      fout);
+    fputs("P2\n", fout);
     fputs("400 400\n", fout);
-    fputs("255\n",     fout);
+    fputs("255\n", fout);
 
-    for (i = 0; i < 400; i++)
-    {
-        for (j = 0; j < 400; j++)
-        {
-            k = i*i + j * j;
+    for (i = 0; i < 400; i++) {
+        for (j = 0; j < 400; j++) {
+            k = i * i + j * j;
             k = k & 0xff;
             fprintf(fout, "%d ", k);
         }
@@ -58,4 +55,3 @@ int main(int argc, char **argv)
     fclose(fout);
     return 0;
 }
-
