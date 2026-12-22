@@ -1,0 +1,2 @@
+int_overflow_5.c:8:7: runtime error: division of -2147483648 by -1 cannot be represented in type 'int'
+int_overflow_5.c:8:7: runtime error: negation of -2147483648 cannot be represented in type 'int'; cast to an unsigned type to negate this value to itself
