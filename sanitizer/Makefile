@@ -6,6 +6,7 @@ CFLAGS=-Wall -Wextra -std=c99 -pedantic -g \
 programs := \
 	array_bounds_1 \
 	array_bounds_2 \
+	array_bounds_3 \
 	buffer_overflow \
 	double_free_1 \
 	double_free_2 \
@@ -54,7 +55,13 @@ int_overflow_4:	int_overflow_4.c
 int_overflow_5:	int_overflow_5.c
 	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
 
-array_bounds:	array_bounds.c
+array_bounds_1:	array_bounds_1.c
+	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
+
+array_bounds_2:	array_bounds_2.c
+	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
+
+array_bounds_3:	array_bounds_3.c
 	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
 
 double_free_1:	double_free_1.c
