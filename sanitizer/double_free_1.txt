@@ -1,0 +1,25 @@
+=================================================================
+==2139421==ERROR: AddressSanitizer: attempting double-free on 0x7b62a65e0010 in thread T0:
+    #0 0x7f22a82ee4cf in free.part.0 (/lib64/libasan.so.8+0xee4cf) (BuildId: fd074f20195c3dc106c8f366d4cbad1efb955954)
+    #1 0x00000040059e in main /home/ptisnovs/src/c-examples/sanitizer/double_free_1.c:15
+    #2 0x7f22a780a680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #3 0x7f22a780a797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #4 0x000000400424 in _start (/home/ptisnovs/src/c-examples/sanitizer/double_free_1+0x400424) (BuildId: bb04e84abc1f2938d78399c676286c4909447aa1)
+
+0x7b62a65e0010 is located 0 bytes inside of 40-byte region [0x7b62a65e0010,0x7b62a65e0038)
+freed by thread T0 here:
+    #0 0x7f22a82ee4cf in free.part.0 (/lib64/libasan.so.8+0xee4cf) (BuildId: fd074f20195c3dc106c8f366d4cbad1efb955954)
+    #1 0x000000400592 in main /home/ptisnovs/src/c-examples/sanitizer/double_free_1.c:14
+    #2 0x7f22a780a680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #3 0x7f22a780a797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #4 0x000000400424 in _start (/home/ptisnovs/src/c-examples/sanitizer/double_free_1+0x400424) (BuildId: bb04e84abc1f2938d78399c676286c4909447aa1)
+
+previously allocated by thread T0 here:
+    #0 0x7f22a82ef41f in malloc (/lib64/libasan.so.8+0xef41f) (BuildId: fd074f20195c3dc106c8f366d4cbad1efb955954)
+    #1 0x0000004004f7 in main /home/ptisnovs/src/c-examples/sanitizer/double_free_1.c:5
+    #2 0x7f22a780a680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #3 0x7f22a780a797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #4 0x000000400424 in _start (/home/ptisnovs/src/c-examples/sanitizer/double_free_1+0x400424) (BuildId: bb04e84abc1f2938d78399c676286c4909447aa1)
+
+SUMMARY: AddressSanitizer: double-free /home/ptisnovs/src/c-examples/sanitizer/double_free_1.c:15 in main
+==2139421==ABORTING
