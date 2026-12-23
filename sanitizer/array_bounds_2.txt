@@ -1,0 +1,49 @@
+=================================================================
+==2139415==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7bbd08bf0058 at pc 0x000000400681 bp 0x7ffd3980a060 sp 0x7ffd3980a058
+READ of size 4 at 0x7bbd08bf0058 thread T0
+    #0 0x000000400680 in update_array /home/ptisnovs/src/c-examples/sanitizer/array_bounds_2.c:6
+    #1 0x0000004009ac in main /home/ptisnovs/src/c-examples/sanitizer/array_bounds_2.c:12
+    #2 0x7fbd0b20a680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #3 0x7fbd0b20a797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #4 0x000000400434 in _start (/home/ptisnovs/src/c-examples/sanitizer/array_bounds_2+0x400434) (BuildId: a994c522b6004df85ff08adb1a2ae370d7b532ab)
+
+Address 0x7bbd08bf0058 is located in stack of thread T0 at offset 88 in frame
+    #0 0x0000004006aa in main /home/ptisnovs/src/c-examples/sanitizer/array_bounds_2.c:9
+
+  This frame has 1 object(s):
+    [48, 88) 'values' (line 10) <== Memory access at offset 88 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/ptisnovs/src/c-examples/sanitizer/array_bounds_2.c:6 in update_array
+Shadow bytes around the buggy address:
+  0x7bbd08befd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08befe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08befe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08beff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08beff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7bbd08bf0000: f1 f1 f1 f1 f1 f1 00 00 00 00 00[f3]f3 f3 f3 f3
+  0x7bbd08bf0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08bf0100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08bf0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08bf0200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bbd08bf0280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2139415==ABORTING
