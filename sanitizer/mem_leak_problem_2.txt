@@ -1,0 +1,15 @@
+
+=================================================================
+==2139441==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0x7f98c66ef41f in malloc (/lib64/libasan.so.8+0xef41f) (BuildId: fd074f20195c3dc106c8f366d4cbad1efb955954)
+    #1 0x0000004004ff in baz /home/ptisnovs/src/c-examples/sanitizer/mem_leak_problem_2.c:17
+    #2 0x0000004004ea in bar /home/ptisnovs/src/c-examples/sanitizer/mem_leak_problem_2.c:13
+    #3 0x0000004004de in foo /home/ptisnovs/src/c-examples/sanitizer/mem_leak_problem_2.c:9
+    #4 0x000000400592 in main /home/ptisnovs/src/c-examples/sanitizer/mem_leak_problem_2.c:28
+    #5 0x7f98c5c0a680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #6 0x7f98c5c0a797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 5bd941be836f538fe5e10eff508f7f5dd94905a6)
+    #7 0x000000400414 in _start (/home/ptisnovs/src/c-examples/sanitizer/mem_leak_problem_2+0x400414) (BuildId: 6ed486a48918a6087b93f874156f153d9e44a120)
+
+SUMMARY: AddressSanitizer: 40 byte(s) leaked in 1 allocation(s).
