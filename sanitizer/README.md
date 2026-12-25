@@ -4,6 +4,7 @@
 |------------------------|---------------------------------------------------|
 | `array_bounds_1.c`     | Array bounds checking, example #1                 |
 | `array_bounds_2.c`     | Array bounds checking, example #2                 |
+| `array_bounds_3.c`     | Array bounds checking when accessed via pointer   |
 | `buffer_overflow.c`    | Buffer overflow demo                              |
 | `mem_leak_problem_1.c` | Memory leak problem #1                            |
 | `mem_leak_problem_2.c` | Memory leak problem #2                            |
@@ -19,3 +20,6 @@
 | `shift_1.c`            | Undefined behavior of shift operation, example #1 |
 | `shift_2.c`            | Undefined behavior of shift operation, example #2 |
 | `shift_3.c`            | Undefined behavior of shift operation, example #3 |
+| `image_blending_1.c`   | Memory leak                                       |
+| `image_blending_2.c`   | Fixed memory leak (not very efficient)            |
+| `image_blending_3.c`   | Fixed memory leak (more efficient)                |
