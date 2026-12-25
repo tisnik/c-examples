@@ -1,0 +1,1 @@
+shift_2.c:15:7: runtime error: shift exponent -1 is negative
