@@ -1,0 +1,1 @@
+shift_3.c:10:11: runtime error: left shift of 1073741824 by 10 places cannot be represented in type 'int'
