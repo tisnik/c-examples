@@ -19,9 +19,10 @@ programs := \
 	mem_leak_fix_2 \
 	mem_leak_problem_1 \
 	mem_leak_problem_2 \
+	mem_leak_problem_3 \
 	shift_1 \
 	shift_2 \
-	shift_3 \
+	shift_3
 
 all: $(programs)
 
@@ -34,10 +35,16 @@ mem_leak_problem_1:	mem_leak_problem_1.c
 mem_leak_problem_2:	mem_leak_problem_2.c
 	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
 
+mem_leak_problem_3:	mem_leak_problem_3.c
+	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
+
 mem_leak_fix_1:	mem_leak_fix_1.c
 	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
 
 mem_leak_fix_2:	mem_leak_fix_2.c
+	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
+
+mem_leak_fix_3:	mem_leak_fix_3.c
 	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
 
 int_overflow_1:	int_overflow_1.c
