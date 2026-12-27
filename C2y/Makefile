@@ -11,7 +11,9 @@ programs := \
 	case_range_2 \
 	if_declaration_1 \
 	if_declaration_2 \
-	null_pointers
+	null_pointers \
+	countof_1 \
+	countif_2
 
 
 all: $(programs)
@@ -20,6 +22,12 @@ clean:
 	rm -f $(programs)
 
 octal:	octal.c
+	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
+
+countof_1:	countof_1.c
+	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
+
+countof_2:	countof_2.c
 	$(CC) $(CFLAGS) -o $@ $^ $(LFLAGS)
 
 case_range_1:	case_range_1.c
