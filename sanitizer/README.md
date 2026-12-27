@@ -1,4 +1,4 @@
-# Examples written in C for checking GCC sanitization methods
+# Examples written in C for demonstrating GCC sanitization methods
 
 | Example                | Description                                       |
 |------------------------|---------------------------------------------------|
@@ -7,11 +7,13 @@
 | `array_bounds_3.c`     | Array bounds checking when accessed via pointer   |
 | `buffer_overflow.c`    | Buffer overflow demo                              |
 | `mem_leak_problem_1.c` | Memory leak problem #1                            |
-| `mem_leak_problem_2.c` | Memory leak problem #2                            |
+| `mem_leak_problem_2.c` | Memory leak problem #2 (a bit more compicated)    |
+| `mem_leak_problem_3.c` | Memory leak problem #3 (recursion)                |
 | `mem_leak_fix_1.c`     | Fixed memory leak (see mem_leak_problem_1.c)      |
 | `mem_leak_fix_2.c`     | Fixed memory leak (see mem_leak_problem_2.c)      |
-| `double_free_1.c`      | Detection of double free() call, example #1       |
-| `double_free_2.c`      | Detection of double free() call, example #2       |
+| `mem_leak_fix_3.c`     | Fixed memory leak (see mem_leak_problem_3.c)      |
+| `double_free_1.c`      | Detection of double free() call                   |
+| `double_free_2.c`      | Detection of use after free and double free()     |
 | `int_overflow_1.c`     | Integer overflow detection, example #1            |
 | `int_overflow_2.c`     | Integer overflow detection, example #2            |
 | `int_overflow_3.c`     | Integer overflow detection, example #3            |
